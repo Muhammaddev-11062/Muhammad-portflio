@@ -9,9 +9,9 @@ I help clinics and small businesses save time with websites and automation.
 - 🏥 Hospital/clinic systems — I built a Kohat KDA Hospital management dashboard (patients, appointments, doctors, billing, pharmacy, lab)
 
 ## Featured work
-- **Kohat KDA Hospital Dashboard** — patients, appointments, staff, beds, billing and reports in one system
-- **AI Agent** — [my-ai-agent](https://github.com/Muhammaddev-11062/my-ai-agent)
-- **Portfolio** — this repository
+- 🏥 **[Kohat KDA Hospital Dashboard](HOSPITAL-DASHBOARD.md)** — patients, appointments, doctors, staff, attendance, laboratory, pharmacy, beds & rooms, billing, salary and alerts in one system
+- 🤖 **AI Agent** — [my-ai-agent](https://github.com/Muhammaddev-11062/my-ai-agent)
+- 💼 **Portfolio** — this repository
 
 ## Work with me
 📍 Kohat, Pakistan · 🎓 BSCS
