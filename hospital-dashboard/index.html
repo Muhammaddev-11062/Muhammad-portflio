@@ -1,39 +1,1922 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kohat KDA Hospital Dashboard — Demo by Muhammad Ullah</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef4fb;color:#123}
-header{background:linear-gradient(90deg,#0b5fa5,#12a5a0);color:#fff;padding:22px}
-header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.92}
-.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 92px)}
-nav{background:#0d2b45;color:#fff;padding:18px}nav a{display:block;color:#dbeafe;text-decoration:none;padding:11px 10px;border-radius:8px;margin:4px 0}nav a:hover,nav a.on{background:#155e8a;color:#fff}
-main{padding:22px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 16px #0001}.card b{font-size:30px;color:#0b5fa5}.card span{display:block;color:#567;margin-top:4px}
-.panel{background:#fff;border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 4px 16px #0001}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5edf5}th{color:#0b5fa5}
-.badge{background:#dcfce7;color:#166534;padding:3px 9px;border-radius:20px;font-size:13px}.wait{background:#fef3c7;color:#92400e}
-footer{padding:16px 22px;color:#567}@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap}}
-</style></head><body>
-<header><h1>🏥 Kohat KDA Hospital Dashboard</h1><p>Demo by Muhammad Ullah · Web Developer & AI Automation Specialist · Kohat, Pakistan</p></header>
-<div class="wrap"><nav>
-<a class="on" href="#">📊 Dashboard</a><a href="#">🧑‍🤝‍🧑 Patients</a><a href="#">📅 Appointments</a><a href="#">👨‍⚕️ Doctors</a><a href="#">👥 Staff & Attendance</a><a href="#">🔬 Laboratory</a><a href="#">💊 Pharmacy</a><a href="#">🛏️ Beds & Rooms</a><a href="#">🧾 Billing</a><a href="#">💰 Salary</a>
-</nav><main>
-<section class="cards">
-<div class="card"><b>128</b><span>Patients Today</span></div>
-<div class="card"><b>46</b><span>Appointments</span></div>
-<div class="card"><b>18</b><span>Doctors Available</span></div>
-<div class="card"><b>72 / 90</b><span>Beds Occupied</span></div>
-<div class="card"><b>Rs 84,500</b><span>Revenue Today</span></div>
-<div class="card"><b>7</b><span>Lab Reports Pending</span></div>
-</section>
-<section class="panel"><h2>Today's Appointments</h2><table>
-<tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr>
-<tr><td>Ahmed Khan</td><td>Dr. Sara</td><td>09:30 AM</td><td><span class="badge">Done</span></td></tr>
-<tr><td>Fatima Bibi</td><td>Dr. Ali</td><td>10:15 AM</td><td><span class="badge wait">Waiting</span></td></tr>
-<tr><td>Usman Tariq</td><td>Dr. Hira</td><td>11:00 AM</td><td><span class="badge wait">Waiting</span></td></tr>
-<tr><td>Maryam Noor</td><td>Dr. Bilal</td><td>12:30 PM</td><td><span class="badge wait">Waiting</span></td></tr>
-</table></section>
-<section class="panel"><h2>Modules</h2><p>Patients · Appointments · Doctors · Staff & Attendance · Laboratory · Pharmacy · Beds & Rooms · Billing & Revenue · Salary · Alerts</p>
-<p><b>Note:</b> This is a demo version for portfolio. The full system manages hospital work in one dashboard instead of paper registers.</p></section>
-</main></div><footer>Built by Muhammad Ullah · BSCS · Open to freelance projects for clinics & small businesses</footer>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kohat KDA Hospital - Muhammad Ullah</title>
+  <style> * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #ffedd5 0%, #f8fafc 42%, #e2e8f0 100%);
+      color: #1e293b;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #f97316 !important;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    }
+
+    /* LOGIN SCREEN */
+    #loginScreen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 16px;
+    }
+    .login-box {
+      background: #fff;
+      padding: 34px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.38);
+      border-top: 5px solid #f97316;
+    }
+    .login-box h2 { color: #0f172a; margin-bottom: 6px; text-align: center; font-size: 24px; font-weight: 700; }
+    .login-box p { color: #64748b; font-size: 13.5px; text-align: center; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; transition: 0.16s ease;
+    }
+
+    /* BUTTONS */
+    .btn-primary { width: 100%; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.18s ease; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28); }
+    .btn-primary:hover { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); transform: translateY(-1px); }
+    .btn-blue { background: #1e3a8a; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-blue:hover { background: #1e40af; transform: translateY(-1px); }
+    .btn-green { background: #15803d; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-green:hover { background: #166534; transform: translateY(-1px); }
+    .btn-action-red { background: #dc2626; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-action-red:hover { background: #b91c1c; transform: translateY(-1px); }
+    .btn-amber { background: #d97706; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-amber:hover { background: #b45309; transform: translateY(-1px); }
+    .btn-purple { background: #6d28d9; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-purple:hover { background: #5b21b6; transform: translateY(-1px); }
+    .btn-slate { background: #334155; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-slate:hover { background: #475569; }
+    .btn-orange-sm { background: #f97316; color: #fff; border: none; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.16s ease; }
+    .btn-orange-sm:hover { background: #ea580c; }
+
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      min-width: 210px;
+      background: #f8fafc;
+      transition: 0.16s ease;
+    }
+
+    /* TOPBAR CONTROLS */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .global-search-wrap {
+      position: relative;
+    }
+    .global-search-input {
+      padding: 8px 12px 8px 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      width: 230px;
+      background: #f8fafc;
+    }
+    .global-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #64748b;
+    }
+    .global-search-dropdown {
+      display: none;
+      position: absolute;
+      top: 42px;
+      left: 0;
+      width: 320px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #f97316;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+      z-index: 3000;
+      padding: 6px;
+    }
+    .search-res-item {
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .search-res-item:hover { background: #fff7ed; }
+    .search-res-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ea580c;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .icon-pill-btn {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.16s ease;
+    }
+    .icon-pill-btn:hover { border-color: #f97316; background: #fff7ed; }
+    .notif-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .dropdown-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 44px;
+      width: 300px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #f97316;
+      border-radius: 12px;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.18);
+      z-index: 3100;
+      padding: 12px;
+    }
+    .dropdown-popover.open { display: block; }
+    .notif-item {
+      padding: 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+      border-left: 3px solid #f97316;
+    }
+    .role-chip {
+      background: #ffedd5;
+      color: #c2410c;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* FILTER PILLS */
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-pill {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .filter-pill:hover { border-color: #f97316; color: #c2410c; background: #fff7ed; }
+    .filter-pill.active {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #fff;
+      border-color: #f97316;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.32);
+    }
+
+    /* CHARTS GRID */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .chart-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-top: 4px solid #f97316;
+    }
+    .chart-card h4 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .chart-card small { color: #64748b; display: block; margin-bottom: 14px; font-size: 12.5px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .bar-track { width: 100%; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* ATTENDANCE SUMMARY */
+    .att-summary-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .att-stat-chip { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid transparent; }
+    .att-stat-present { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .att-stat-late { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    .att-stat-absent { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+    .live-clock-badge {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-bottom: 2px solid #f97316;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #f97316; display: inline-block; box-shadow: 0 0 8px rgba(249, 115, 22, 0.85); }
+
+    .att-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .att-btn { border: none; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .att-present { background: #dcfce7; color: #15803d; }
+    .att-late { background: #dbeafe; color: #1d4ed8; }
+    .att-absent { background: #fee2e2; color: #b91c1c; }
+    .act-btn { border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .act-confirm { background: #dcfce7; color: #15803d; }
+    .act-complete { background: #dbeafe; color: #1d4ed8; }
+    .act-paid { background: #fef3c7; color: #b45309; }
+    .act-slip { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .act-del { background: #fee2e2; color: #b91c1c; }
+
+    /* LAYOUT & SIDEBAR */
+    #appLayout { display: none; min-height: 100vh; width: 100%; }
+    .sidebar {
+      width: 244px; background: linear-gradient(180deg, #0f172a 0%, #111827 100%); color: #f8fafc;
+      position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; border-right: 3px solid #f97316;
+      z-index: 1000;
+      box-shadow: 6px 0 24px rgba(15, 23, 42, 0.14);
+    }
+    .brand {
+      padding: 18px 18px 16px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 17.5px;
+      border-bottom: 2px solid #f97316;
+    }
+    .brand span { display: block; font-size: 12px; font-weight: 600; color: #fdba74; margin-top: 4px; }
+    .nav-list { list-style: none; padding: 10px 0; }
+    .nav-item {
+      padding: 11px 18px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: 0.18s ease;
+      color: #e2e8f0;
+      border-left: 4px solid transparent;
+    }
+    .nav-item:hover { background: rgba(249, 115, 22, 0.18); color: #fff; padding-left: 22px; }
+    .nav-item.active {
+      background: rgba(249, 115, 22, 0.26);
+      color: #fff;
+      font-weight: 700;
+      border-left: 4px solid #f97316;
+    }
+    .main-content { margin-left: 244px; padding: 22px; min-height: 100vh; }
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-left: 5px solid #f97316;
+    }
+    .topbar h3 { font-size: 20px; font-weight: 700; color: #0f172a; }
+    .topbar small { font-size: 12.5px; }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-card {
+      padding: 20px; border-radius: 14px; color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      cursor: pointer; transition: 0.22s ease; user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .kpi-card:hover { transform: translateY(-5px); box-shadow: 0 14px 26px rgba(15, 23, 42, 0.2); }
+    .kpi-card.selected-kpi { outline: 4px solid #f97316; }
+    .kpi-card h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; opacity: 0.95; margin-bottom: 8px; }
+    .kpi-card .val { font-size: 29px; font-weight: 700; line-height: 1.15; }
+    .kpi-card .kpi-hint { display: block; font-size: 12px; opacity: 0.92; margin-top: 8px; }
+    .c-blue { background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); }
+    .c-red { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
+    .c-green { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); }
+    .c-amber { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); }
+    .c-purple { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); }
+    .c-cyan { background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); }
+    .c-rose { background: linear-gradient(135deg, #be123c 0%, #e11d48 100%); }
+    .c-slate { background: linear-gradient(135deg, #334155 0%, #1e293b 100%); }
+
+    #kpiDetailPanel { display: none; border-left: 5px solid #f97316; }
+    .panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .panel-header h3 { font-size: 17.5px; font-weight: 700; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 480px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 13.5px; border-bottom: 2px solid #e2e8f0; }
+    tbody tr:hover { background: #fff7ed; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .b-urgent { background: #fee2e2; color: #b91c1c; }
+    .b-followup { background: #dbeafe; color: #1d4ed8; }
+    .b-routine { background: #dcfce7; color: #15803d; }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeInSection 0.22s ease; }
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FLOATING AGENT */
+    #agentFloatBtn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 26px rgba(234, 88, 12, 0.38);
+      cursor: pointer;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: transform 0.18s ease;
+    }
+    #agentFloatBtn:hover { transform: scale(1.07); }
+
+    #agentChatBox {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 90px;
+      width: 356px;
+      max-width: calc(100vw - 32px);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 38px rgba(0,0,0,0.26);
+      border: 1px solid #e2e8f0;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    #agentChatBox.open { display: block; }
+    .agent-chat-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14.5px;
+      border-bottom: 2px solid #f97316;
+    }
+    .agent-mode-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.22);
+      color: #fdba74;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .agent-chat-body { padding: 12px; max-height: 400px; overflow-y: auto; }
+    .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chip-btn {
+      background: #fff7ed; color: #c2410c; border: 1px solid #fdba74;
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn:hover { background: #ffedd5; }
+    .agent-chat-log {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13.5px;
+      color: #1e293b;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+      min-height: 100px;
+    }
+    .agent-chat-row { display: flex; gap: 6px; }
+    .agent-chat-row input {
+      flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px;
+    }
+
+    /* MODALS & PRINT SLIP */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 4000; padding: 14px; }
+    .modal-box { background: #fff; padding: 24px; border-radius: 14px; width: 100%; max-width: 450px; border-top: 4px solid #f97316; box-shadow: 0 22px 44px rgba(15, 23, 42, 0.28); }
+    .modal-box h3 { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .slip-box {
+      background: #f8fafc;
+      border: 1px dashed #64748b;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0 16px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    #toastMsg {
+      position: fixed; top: 20px; right: 24px; background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border-left: 4px solid #f97316;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 5000; display: none;
+    }
+
+    /* CLEAN PRINT MODE */
+    @media print {
+      body * { visibility: hidden; }
+      #printSlipModal, #printSlipModal * { visibility: visible; }
+      #printSlipModal {
+        position: fixed;
+        inset: 0;
+        background: #fff !important;
+        backdrop-filter: none !important;
+        display: flex !important;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .no-print { display: none !important; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { position: relative; width: 100%; border-right: none; border-bottom: 3px solid #f97316; }
+      .main-content { margin-left: 0; padding: 14px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-card .val { font-size: 22px; }
+      .global-search-input { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastMsg">Saved successfully!</div>
+
+  <!-- 1. LOGIN SCREEN WITH USER ROLES -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h2>Kohat KDA Hospital</h2>
+      <p>Created by Muhammad Ullah • Web & AI Automation</p>
+      <div class="form-group">
+        <label>User Name</label>
+        <input type="text" id="loginUserName" value="Muhammad Ullah" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" value="admin@kdahospital.com" />
+      </div>
+      <div class="form-group">
+        <label>User Role</label>
+        <select id="loginRole">
+          <option value="Admin">Admin (Full Access + Delete)</option>
+          <option value="Doctor">Doctor (Clinical & Reports)</option>
+          <option value="Receptionist">Receptionist (OPD & Billing)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" />
+      </div>
+      <button type="button" class="btn-primary" onclick="handleLogin()">LOG IN</button>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP LAYOUT -->
+  <div id="appLayout">
+    <aside class="sidebar">
+      <div class="brand">Kohat KDA Hospital<span>Muhammad Ullah (BSCS)</span></div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard', this)">Dashboard</li>
+        <li class="nav-item" data-tab="patients" onclick="switchTab('patients', this)">Patients</li>
+        <li class="nav-item" data-tab="appointments" onclick="switchTab('appointments', this)">Appointments</li>
+        <li class="nav-item" data-tab="doctors" onclick="switchTab('doctors', this)">Doctors</li>
+        <li class="nav-item" data-tab="staff" onclick="switchTab('staff', this)">Staff</li>
+        <li class="nav-item" data-tab="attendance" onclick="switchTab('attendance', this)">Attendance</li>
+        <li class="nav-item" data-tab="laboratory" onclick="switchTab('laboratory', this)">Laboratory</li>
+        <li class="nav-item" data-tab="pharmacy" onclick="switchTab('pharmacy', this)">Pharmacy</li>
+        <li class="nav-item" data-tab="beds" onclick="switchTab('beds', this)">Beds & Rooms</li>
+        <li class="nav-item" data-tab="billing" onclick="switchTab('billing', this)">Billing</li>
+        <li class="nav-item" data-tab="salary" onclick="switchTab('salary', this)">Salary</li>
+        <li class="nav-item" data-tab="developer" onclick="switchTab('developer', this)">Muhammad Ullah</li>
+        <li class="nav-item" onclick="logout()" style="color:#fdba74;">Logout</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <!-- TOPBAR WITH SEARCH, NOTIFICATIONS, PROFILE, CLOCK & LOGOUT -->
+      <div class="topbar">
+        <div>
+          <h3 id="pageTitle">Dashboard</h3>
+          <small style="color:#64748b;">Kohat KDA Hospital • created by Muhammad Ullah (Kohat, KPK)</small>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Global Search -->
+          <div class="global-search-wrap">
+            <span class="global-search-icon">&#128269;</span>
+            <input type="text" id="globalSearchInput" class="global-search-input" placeholder="Search patients, doctors, bills..." oninput="runGlobalSearch()" onfocus="runGlobalSearch()" />
+            <div id="globalSearchDropdown" class="global-search-dropdown"></div>
+          </div>
+
+          <!-- Notification Bell -->
+          <div style="position:relative;">
+            <button type="button" class="icon-pill-btn" onclick="togglePopover('notifPopover')">
+              &#128276; <span class="notif-badge" id="notifCountBadge">3</span>
+            </button>
+            <div id="notifPopover" class="dropdown-popover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13.5px;color:#0f172a;">Hospital Alerts</strong>
+                <button type="button" onclick="togglePopover('notifPopover')" style="background:none;border:none;cursor:pointer;font-weight:700;">&#10005;</button>
+              </div>
+              <div id="notifList"></div>
+            </div>
+          </div>
+
+          <!-- User Profile & Role -->
+          <div style="position:relative;">
+            <button type="button" class="icon-pill-btn" onclick="togglePopover('profilePopover')">
+              &#128100; <span id="topbarUserName">Muhammad Ullah</span> <span class="role-chip" id="topbarUserRole">Admin</span>
+            </button>
+            <div id="profilePopover" class="dropdown-popover" style="width:260px;">
+              <p style="font-size:13.5px;font-weight:700;color:#0f172a;" id="profName">Muhammad Ullah</p>
+              <p style="font-size:12px;color:#64748b;margin-bottom:8px;" id="profEmail">admin@kdahospital.com</p>
+              <p style="font-size:12px;margin-bottom:10px;">Active Role: <strong id="profRole">Admin</strong></p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-slate" style="font-size:12px;padding:6px 10px;" onclick="exportBackup()">Export Backup</button>
+                <button type="button" class="btn-action-red" style="font-size:12px;padding:6px 10px;" onclick="logout()">Logout</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Clock -->
+          <div class="live-clock-badge">
+            <span class="live-dot"></span>
+            <span id="liveClockText">Loading clock...</span>
+          </div>
+
+          <!-- Quick Logout Button -->
+          <button type="button" class="btn-action-red" style="padding:7px 12px;font-size:13px;" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD SECTION -->
+      <div id="dashboard" class="section active">
+        <div class="kpi-grid">
+          <div class="kpi-card c-blue" data-kpi="patients" onclick="showKpiDetail('patients', this)">
+            <h4>Total Patients</h4>
+            <div class="val" id="kpiPatients">2</div>
+            <span class="kpi-hint">Click to view patients →</span>
+          </div>
+          <div class="kpi-card c-red" data-kpi="doctors" onclick="showKpiDetail('doctors', this)">
+            <h4>Total Doctors</h4>
+            <div class="val" id="kpiDoctors">4</div>
+            <span class="kpi-hint">Click to view doctors →</span>
+          </div>
+          <div class="kpi-card c-green" data-kpi="appointments" onclick="showKpiDetail('appointments', this)">
+            <h4>Today's Appointments</h4>
+            <div class="val" id="kpiAppts">3</div>
+            <span class="kpi-hint">Click to view appointments →</span>
+          </div>
+          <div class="kpi-card c-amber" data-kpi="revenue" onclick="showKpiDetail('revenue', this)">
+            <h4>Total Revenue</h4>
+            <div class="val" id="kpiRevenue">PKR 69,000</div>
+            <span class="kpi-hint">Click to view revenue details →</span>
+          </div>
+          <div class="kpi-card c-purple" data-kpi="pendingBills" onclick="showKpiDetail('pendingBills', this)">
+            <h4>Pending Bills</h4>
+            <div class="val" id="kpiPendingBills">1</div>
+            <span class="kpi-hint">Click to view pending bills →</span>
+          </div>
+          <div class="kpi-card c-cyan" data-kpi="admitted" onclick="showKpiDetail('admitted', this)">
+            <h4>Admitted Patients</h4>
+            <div class="val" id="kpiAdmitted">1</div>
+            <span class="kpi-hint">Click to view admitted beds →</span>
+          </div>
+          <div class="kpi-card c-rose" data-kpi="pendingTests" onclick="showKpiDetail('pendingTests', this)">
+            <h4>Pending Lab Tests</h4>
+            <div class="val" id="kpiLabPending">1</div>
+            <span class="kpi-hint">Click to view pending tests →</span>
+          </div>
+          <div class="kpi-card c-slate" data-kpi="lowStock" onclick="showKpiDetail('lowStock', this)">
+            <h4>Low Stock Alerts</h4>
+            <div class="val" id="kpiLowStock">4</div>
+            <span class="kpi-hint">Click to view low stock items →</span>
+          </div>
+        </div>
+
+        <!-- DASHBOARD ANALYTICS CHARTS -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4>Billing & Revenue Analytics (PKR)</h4>
+            <small>Paid collection vs Pending invoices overview</small>
+            <div id="revenueChartBox"></div>
+          </div>
+          <div class="chart-card">
+            <h4>Appointments & Operations Breakdown</h4>
+            <small>Live status distribution across hospital modules</small>
+            <div id="opsChartBox"></div>
+          </div>
+        </div>
+
+        <div id="kpiDetailPanel" class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 id="kpiDetailTitle">Details</h3>
+              <small id="kpiDetailSub" style="color:#64748b;"></small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="kpiDetailActions"></div>
+          </div>
+          <table>
+            <thead id="kpiDetailHead"></thead>
+            <tbody id="kpiDetailBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Recent Appointments</h3>
+            <div class="filter-pills" id="dashApptFilterPills">
+              <button type="button" class="filter-pill active" data-filter="All" onclick="setDashApptFilter('All', this)">All</button>
+              <button type="button" class="filter-pill" data-filter="Confirmed" onclick="setDashApptFilter('Confirmed', this)">Confirmed</button>
+              <button type="button" class="filter-pill" data-filter="Pending" onclick="setDashApptFilter('Pending', this)">Pending</button>
+              <button type="button" class="filter-pill" data-filter="Completed" onclick="setDashApptFilter('Completed', this)">Completed</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>APT #</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Type</th><th>Status</th><th>Quick Action</th></tr></thead>
+            <tbody id="dashApptTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PATIENTS SECTION -->
+      <div id="patients" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Registered Patients</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="patientSearch" class="search-input" placeholder="Search ID, name, phone..." oninput="renderAll()" />
+              <button type="button" class="btn-blue" onclick="openModal('patientModal')">+ Register Patient</button>
+            </div>
+          </div>
+          <table><thead><tr><th>Patient ID</th><th>Full Name</th><th>Age/Gender</th><th>Phone</th><th>Blood Group</th><th>Action</th></tr></thead><tbody id="patientTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS SECTION -->
+      <div id="appointments" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Appointments Management</h3>
+            <button type="button" class="btn-action-red" onclick="openModal('apptModal')">+ New Appointment</button>
+          </div>
+          <table><thead><tr><th>APT #</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Type</th><th>Status</th><th>Quick Action</th></tr></thead><tbody id="fullApptTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- DOCTORS SECTION -->
+      <div id="doctors" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Doctors Directory</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div class="filter-pills" id="docShiftFilterPills">
+                <button type="button" class="filter-pill active" data-shift="All" onclick="setDocShiftFilter('All', this)">All Shifts</button>
+                <button type="button" class="filter-pill" data-shift="Morning" onclick="setDocShiftFilter('Morning', this)">Morning</button>
+                <button type="button" class="filter-pill" data-shift="Evening" onclick="setDocShiftFilter('Evening', this)">Evening</button>
+              </div>
+              <button type="button" class="btn-green" onclick="openModal('docModal')">+ Add Doctor</button>
+            </div>
+          </div>
+          <table><thead><tr><th>Doctor Name</th><th>Specialty</th><th>Qualification</th><th>Shift</th><th>Fee (PKR)</th></tr></thead><tbody id="docTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- STAFF SECTION -->
+      <div id="staff" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Hospital Staff</h3>
+            <button type="button" class="btn-blue" onclick="openModal('staffModal')">+ Add Staff</button>
+          </div>
+          <table><thead><tr><th>Name</th><th>Role</th><th>Shift</th><th>Status</th></tr></thead><tbody id="staffTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE SECTION -->
+      <div id="attendance" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daily Staff & Doctor Attendance</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-slate" onclick="markAllPresent()">Mark All Present</button>
+              <button type="button" class="btn-green" onclick="openModal('attendanceModal')">+ Mark Attendance</button>
+            </div>
+          </div>
+          <div class="att-summary-bar">
+            <span class="att-stat-chip att-stat-present" id="attCountPresent">Present: 0</span>
+            <span class="att-stat-chip att-stat-late" id="attCountLate">Late: 0</span>
+            <span class="att-stat-chip att-stat-absent" id="attCountAbsent">Absent: 0</span>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Shift</th><th>Check-In</th><th>Status</th><th>Mark Attendance</th></tr></thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LABORATORY SECTION WITH REPORT PRINT -->
+      <div id="laboratory" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Laboratory Test Records</h3>
+            <button type="button" class="btn-blue" onclick="openModal('labModal')">+ Add Lab Test</button>
+          </div>
+          <table><thead><tr><th>Test ID</th><th>Patient</th><th>Test Name</th><th>Result / Notes</th><th>Status</th><th>Quick Action</th></tr></thead><tbody id="labTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- PHARMACY SECTION -->
+      <div id="pharmacy" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Pharmacy & Inventory</h3>
+            <button type="button" class="btn-green" onclick="openModal('pharmModal')">+ Add Medicine</button>
+          </div>
+          <table>
+            <thead><tr><th>Code</th><th>Medicine</th><th>Category</th><th>Remaining</th><th>Status</th><th>Quick Action</th></tr></thead>
+            <tbody id="pharmTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BEDS & ROOMS SECTION -->
+      <div id="beds" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Beds & Wards Allocation</h3>
+            <button type="button" class="btn-purple" onclick="openModal('bedModal')">+ Allocate Bed</button>
+          </div>
+          <table><thead><tr><th>Bed #</th><th>Ward</th><th>Patient</th><th>Status</th></tr></thead><tbody id="bedsTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- BILLING SECTION (PKR + PRINT BILL) -->
+      <div id="billing" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Patient Billing & Invoices (PKR)</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div class="filter-pills" id="billFilterPills">
+                <button type="button" class="filter-pill active" data-filter="All" onclick="setBillFilter('All', this)">All</button>
+                <button type="button" class="filter-pill" data-filter="Paid" onclick="setBillFilter('Paid', this)">Paid</button>
+                <button type="button" class="filter-pill" data-filter="Pending" onclick="setBillFilter('Pending', this)">Pending</button>
+              </div>
+              <input type="text" id="billSearch" class="search-input" placeholder="Search invoice / patient..." oninput="renderAll()" />
+              <button type="button" class="btn-amber" onclick="openModal('billModal')">+ Create Bill</button>
+            </div>
+          </div>
+          <table><thead><tr><th>Invoice #</th><th>Patient</th><th>Service / Details</th><th>Amount (PKR)</th><th>Status</th><th>Quick Action</th></tr></thead><tbody id="billTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- SALARY SECTION (PKR) -->
+      <div id="salary" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Staff & Doctor Payroll (PKR)</h3>
+            <button type="button" class="btn-action-red" onclick="openModal('salaryModal')">+ Add Payroll</button>
+          </div>
+          <table><thead><tr><th>Employee</th><th>Designation</th><th>Monthly Salary (PKR)</th><th>Status</th></tr></thead><tbody id="salaryTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- DEVELOPER & DATA BACKUP SECTION -->
+      <div id="developer" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Muhammad Ullah — Developer Profile & Data Backup</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-green" onclick="exportBackup()">&#11015; Export JSON Backup</button>
+              <button type="button" class="btn-blue" onclick="document.getElementById('backupFileInput').click()">&#11014; Restore Backup</button>
+              <button type="button" class="btn-slate" onclick="confirmResetDemo()">Reset Demo Data</button>
+              <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
+            </div>
+          </div>
+          <p><strong>Name:</strong> Muhammad Ullah</p><br>
+          <p><strong>Location:</strong> Kohat, Khyber Pakhtunkhwa</p><br>
+          <p><strong>Qualification:</strong> BS in Computer Science (BSCS)</p><br>
+          <p><strong>Skills:</strong> HTML5, CSS3, JavaScript, React.js, n8n Workflow Automation, AI Agents, API Integrations, Prompt Engineering</p><br>
+          <p><strong>GitHub:</strong> Muhammaddev-11062</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- FLOATING AGENT BUTTON & CHAT -->
+  <button type="button" id="agentFloatBtn" title="Hospital AI Agent" onclick="toggleFloatAgent()">&#128172;</button>
+
+  <div id="agentChatBox">
+    <div class="agent-chat-header">
+      <div>
+        <span>Hospital AI Agent</span>
+        <span class="agent-mode-tag" id="agentModeBadge">Local Mode</span>
+      </div>
+      <button type="button" onclick="toggleFloatAgent()" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">&#10005;</button>
+    </div>
+    <div class="agent-chat-body">
+      <div class="form-group" style="margin-bottom:8px;">
+        <input type="text" id="floatWebhookUrl" placeholder="n8n Webhook URL (http://localhost:5678/webhook/...)" oninput="saveWebhookUrl()" />
+      </div>
+      <div class="quick-prompts">
+        <button type="button" class="chip-btn" onclick="triggerQuickPrompt('Today Summary')">Today Summary</button>
+        <button type="button" class="chip-btn" onclick="triggerQuickPrompt('Pending Bills')">Pending Bills</button>
+        <button type="button" class="chip-btn" onclick="triggerQuickPrompt('Low Stock')">Low Stock</button>
+      </div>
+      <div id="floatAgentLog" class="agent-chat-log">Salam! Kohat KDA Hospital AI Agent tayyar hai. Local n8n Webhook URL dein ya quick buttons / message se live report lein.</div>
+      <div class="agent-chat-row">
+        <input type="text" id="floatAgentInput" placeholder="Type message..." onkeydown="if(event.key==='Enter') sendFloatAgentMsg()" />
+        <button type="button" class="btn-green" style="padding:8px 12px;" onclick="sendFloatAgentMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE BILL & LAB REPORT MODAL -->
+  <div id="printSlipModal" class="modal">
+    <div class="modal-box">
+      <h3 id="printSlipTitle">Kohat KDA Hospital — Official Slip</h3>
+      <div id="printSlipContent" class="slip-box"></div>
+      <div style="display:flex; gap:10px;" class="no-print">
+        <button type="button" class="btn-green" onclick="window.print()">&#128424; Print Now</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('printSlipModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="confirmDeleteModal" class="modal">
+    <div class="modal-box">
+      <h3>Confirm Delete Action</h3>
+      <p id="confirmDeleteText" style="margin:14px 0 18px; color:#334155; font-size:14.5px;">Kya aap waqai is record ko delete karna chahte hain?</p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-action-red" onclick="executeConfirmedDelete()">Yes, Delete</button>
+        <button type="button" class="btn-slate" onclick="closeModal('confirmDeleteModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA ENTRY MODALS -->
+  <div id="pharmModal" class="modal">
+    <div class="modal-box">
+      <h3>Add Pharmacy Medicine</h3><br>
+      <div class="form-group"><label>Medicine Name</label><input type="text" id="pMed" /></div>
+      <div class="form-group"><label>Category</label><input type="text" id="pCat" /></div>
+      <div class="form-group"><label>Remaining Stock</label><input type="text" id="pRem" placeholder="e.g. 20 Boxes" /></div>
+      <div class="form-group"><label>Status</label><select id="pStatus"><option>In Stock</option><option>Low Stock</option><option>Critical</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-green" onclick="addPharmacyItem()">Save Stock</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('pharmModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="labModal" class="modal">
+    <div class="modal-box">
+      <h3>Add Lab Test Record</h3><br>
+      <div class="form-group"><label>Patient Name</label><input type="text" id="lPat" /></div>
+      <div class="form-group"><label>Test Name</label><input type="text" id="lTest" placeholder="e.g. Complete Blood Count (CBC)" /></div>
+      <div class="form-group"><label>Result / Clinical Findings</label><input type="text" id="lResult" placeholder="e.g. Hb: 13.8 g/dL (Normal)" /></div>
+      <div class="form-group"><label>Status</label><select id="lStatus"><option>Pending</option><option>Completed</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-blue" onclick="addLabTest()">Save Test</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('labModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bedModal" class="modal">
+    <div class="modal-box">
+      <h3>Allocate Hospital Bed</h3><br>
+      <div class="form-group"><label>Bed #</label><input type="text" id="bNum" /></div>
+      <div class="form-group"><label>Ward</label><input type="text" id="bWard" /></div>
+      <div class="form-group"><label>Patient Name</label><input type="text" id="bPat" /></div>
+      <div class="form-group"><label>Status</label><select id="bStatus"><option>Occupied</option><option>Available</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-purple" onclick="addBedRecord()">Save Allocation</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('bedModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="billModal" class="modal">
+    <div class="modal-box">
+      <h3>Create Patient Bill (PKR)</h3><br>
+      <div class="form-group"><label>Patient Name</label><input type="text" id="biPat" /></div>
+      <div class="form-group"><label>Service / Treatment</label><input type="text" id="biService" placeholder="e.g. OPD Consultation + ECG" /></div>
+      <div class="form-group"><label>Amount (PKR)</label><input type="text" id="biAmt" placeholder="e.g. 15000" /></div>
+      <div class="form-group"><label>Status</label><select id="biStatus"><option>Paid</option><option>Pending</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-amber" onclick="addBillRecord()">Save Bill</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('billModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="salaryModal" class="modal">
+    <div class="modal-box">
+      <h3>Add Staff / Doctor Salary (PKR)</h3><br>
+      <div class="form-group"><label>Employee Name</label><input type="text" id="saEmp" /></div>
+      <div class="form-group"><label>Designation</label><input type="text" id="saDesig" /></div>
+      <div class="form-group"><label>Monthly Salary (PKR)</label><input type="text" id="saAmt" placeholder="e.g. 120000" /></div>
+      <div class="form-group"><label>Status</label><select id="saStatus"><option>Paid</option><option>Pending</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-action-red" onclick="addSalaryRecord()">Save Salary</button>
+        <button type="button" class="btn-blue" onclick="closeModal('salaryModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="attendanceModal" class="modal">
+    <div class="modal-box">
+      <h3>Mark Staff / Doctor Attendance</h3><br>
+      <div class="form-group"><label>Full Name</label><input type="text" id="aName" /></div>
+      <div class="form-group"><label>Role</label><select id="aRole"><option>Doctor</option><option>Nurse</option><option>Receptionist</option><option>Lab Technician</option></select></div>
+      <div class="form-group"><label>Shift</label><select id="aShift"><option>Morning</option><option>Evening</option></select></div>
+      <div class="form-group"><label>Check-In Time</label><input type="text" id="aTime" /></div>
+      <div class="form-group"><label>Attendance Status</label><select id="aStatus"><option>Present</option><option>Late</option><option>Absent</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-green" onclick="addAttendanceRecord()">Save Attendance</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('attendanceModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="staffModal" class="modal">
+    <div class="modal-box">
+      <h3>Add New Staff Member</h3><br>
+      <div class="form-group"><label>Full Name</label><input type="text" id="sName" /></div>
+      <div class="form-group"><label>Role</label><input type="text" id="sRole" /></div>
+      <div class="form-group"><label>Shift</label><select id="sShift"><option>Morning</option><option>Evening</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-blue" onclick="addStaff()">Save Staff</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('staffModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="docModal" class="modal">
+    <div class="modal-box">
+      <h3>Add New Doctor</h3><br>
+      <div class="form-group"><label>Doctor Name</label><input type="text" id="dName" /></div>
+      <div class="form-group"><label>Specialty</label><input type="text" id="dSpec" /></div>
+      <div class="form-group"><label>Qualification</label><input type="text" id="dQual" /></div>
+      <div class="form-group"><label>Shift</label><select id="dShift"><option>Morning</option><option>Evening</option></select></div>
+      <div class="form-group"><label>Consultation Fee (PKR)</label><input type="text" id="dFee" placeholder="e.g. 2000" /></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-green" onclick="addDoctor()">Save Doctor</button>
+        <button type="button" class="btn-blue" onclick="closeModal('docModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="apptModal" class="modal">
+    <div class="modal-box">
+      <h3>Book New Appointment</h3><br>
+      <div class="form-group"><label>Patient Name</label><input type="text" id="apPat" /></div>
+      <div class="form-group"><label>Doctor</label><select id="apDoc"></select></div>
+      <div class="form-group"><label>Date & Time</label><input type="text" id="apTime" placeholder="e.g. 2026-12-13 11:00" /></div>
+      <div class="form-group"><label>Type</label><select id="apType"><option>Urgent</option><option>Follow-up</option><option>Routine</option></select></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-action-red" onclick="addAppt()">Save Appointment</button>
+        <button type="button" class="btn-blue" onclick="closeModal('apptModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="patientModal" class="modal">
+    <div class="modal-box">
+      <h3>Register New Patient</h3><br>
+      <div class="form-group"><label>Full Name</label><input type="text" id="pName" /></div>
+      <div class="form-group"><label>Age / Gender</label><input type="text" id="pAge" placeholder="e.g. 32 / Male" /></div>
+      <div class="form-group"><label>Phone</label><input type="text" id="pPhone" /></div>
+      <div class="form-group"><label>Blood Group</label><input type="text" id="pBlood" placeholder="e.g. O+" /></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-blue" onclick="addPatient()">Save Patient</button>
+        <button type="button" class="btn-action-red" onclick="closeModal('patientModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var activeKpi = null;
+    var dashApptFilter = 'All';
+    var billFilter = 'All';
+    var docShiftFilter = 'All';
+    var currentUser = { name: 'Muhammad Ullah', email: 'admin@kdahospital.com', role: 'Admin' };
+    var pendingDeleteAction = null;
+
+    function cleanText(val) {
+      return String(val || '').replace(/^\s+|\s+$/g, '');
+    }
+
+    var defaults = {
+      appointments: [
+        { id: 'APT-000010', patient: 'Bilal Ahmad', doctor: 'Dr. Usman Farooq', time: '2026-12-12 10:30', type: 'Urgent', status: 'Confirmed' },
+        { id: 'APT-000009', patient: 'Amina Gul', doctor: 'Dr. Hamza Afridi', time: '2026-12-12 11:15', type: 'Follow-up', status: 'Pending' },
+        { id: 'APT-000008', patient: 'Tariq Mahmood', doctor: 'Dr. Ayesha Khattak', time: '2026-12-12 12:00', type: 'Routine', status: 'Completed' }
+      ],
+      patients: [
+        { id: 'PAT-001', name: 'Bilal Ahmad', ageGender: '34 / Male', phone: '0300-5511223', blood: 'B+' },
+        { id: 'PAT-002', name: 'Amina Gul', ageGender: '28 / Female', phone: '0312-9988776', blood: 'O+' }
+      ],
+      doctors: [
+        { name: 'Dr. Usman Farooq', spec: 'Cardiology', qual: 'MBBS, FCPS', shift: 'Morning', fee: 'PKR 2,500' },
+        { name: 'Dr. Hamza Afridi', spec: 'General Medicine', qual: 'MBBS, MD', shift: 'Morning', fee: 'PKR 1,500' },
+        { name: 'Dr. Ayesha Khattak', spec: 'Pediatrics', qual: 'MBBS, DCH', shift: 'Morning', fee: 'PKR 1,800' },
+        { name: 'Dr. Salman Orakzai', spec: 'Orthopedics', qual: 'MBBS, MS', shift: 'Evening', fee: 'PKR 2,000' }
+      ],
+      staff: [
+        { name: 'Sajid Khan', role: 'Head Nurse', shift: 'Morning', status: 'Active' },
+        { name: 'Nadia Bibi', role: 'Receptionist', shift: 'Morning', status: 'Active' },
+        { name: 'Kamran Shah', role: 'Lab Technician', shift: 'Evening', status: 'Active' }
+      ],
+      attendance: [
+        { name: 'Dr. Usman Farooq', role: 'Doctor', shift: 'Morning', checkIn: '08:20 AM', status: 'Present' },
+        { name: 'Sajid Khan', role: 'Nurse', shift: 'Morning', checkIn: '08:30 AM', status: 'Present' },
+        { name: 'Nadia Bibi', role: 'Receptionist', shift: 'Morning', checkIn: '09:05 AM', status: 'Late' }
+      ],
+      labs: [
+        { id: 'LAB-101', patient: 'Bilal Ahmad', test: 'Troponin-I & ECG', result: 'Troponin Negative, Normal Sinus Rhythm', status: 'Completed' },
+        { id: 'LAB-102', patient: 'Amina Gul', test: 'Complete Blood Count (CBC)', result: 'Sample under processing', status: 'Pending' }
+      ],
+      pharmacy: [
+        { code: 'MED-01', med: 'Augmentin 625mg', cat: 'Antibiotic', remaining: '8 Boxes', status: 'Low Stock' },
+        { code: 'MED-02', med: 'Insulin Glargine', cat: 'Diabetes', remaining: '4 Vials', status: 'Critical' },
+        { code: 'MED-03', med: 'Panadol IV Infusion', cat: 'Analgesic', remaining: '10 Bottles', status: 'Low Stock' },
+        { code: 'MED-04', med: 'Surgical Gloves (M)', cat: 'Consumables', remaining: '6 Packs', status: 'Low Stock' }
+      ],
+      beds: [
+        { bed: 'ICU-01', ward: 'Cardiac Care Unit', patient: 'Bilal Ahmad', status: 'Occupied' },
+        { bed: 'GEN-04', ward: 'General Ward A', patient: '-', status: 'Available' }
+      ],
+      billing: [
+        { inv: 'INV-501', patient: 'Bilal Ahmad', service: 'Cardiology OPD + ECG', amount: 'PKR 45,000', status: 'Paid' },
+        { inv: 'INV-502', patient: 'Tariq Mahmood', service: 'Pediatric Checkup & Lab', amount: 'PKR 24,000', status: 'Paid' },
+        { inv: 'INV-503', patient: 'Amina Gul', service: 'General Ward & CBC Test', amount: 'PKR 15,000', status: 'Pending' }
+      ],
+      salary: [
+        { emp: 'Dr. Usman Farooq', desig: 'Senior Cardiologist', salary: 'PKR 250,000', status: 'Paid' },
+        { emp: 'Dr. Hamza Afridi', desig: 'Medical Specialist', salary: 'PKR 180,000', status: 'Paid' }
+      ]
+    };
+
+    function load(k) {
+      try {
+        var raw = window.localStorage.getItem('kda_' + k);
+        var v = raw ? JSON.parse(raw) : null;
+        return Array.isArray(v) && v.length ? v.slice() : defaults[k].slice();
+      } catch (e) {
+        return defaults[k].slice();
+      }
+    }
+
+    var state = {
+      appointments: load('appointments'),
+      patients: load('patients'),
+      doctors: load('doctors'),
+      staff: load('staff'),
+      attendance: load('attendance'),
+      labs: load('labs'),
+      pharmacy: load('pharmacy'),
+      beds: load('beds'),
+      billing: load('billing'),
+      salary: load('salary')
+    };
+
+    function save() {
+      try {
+        Object.keys(defaults).forEach(function (k) {
+          window.localStorage.setItem('kda_' + k, JSON.stringify(state[k]));
+        });
+      } catch (e) {}
+    }
+
+    function parseAmount(str) {
+      var num = parseFloat(String(str || '0').replace(/[^0-9.]/g, ''));
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatPKR(num) {
+      return 'PKR ' + Number(num || 0).toLocaleString();
+    }
+
+    function padZero(val, size) {
+      var s = String(val);
+      while (s.length < size) s = '0' + s;
+      return s;
+    }
+
+    function nowTime() {
+      var d = new Date();
+      var h = d.getHours();
+      var m = padZero(d.getMinutes(), 2);
+      var ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return padZero(h, 2) + ':' + m + ' ' + ap;
+    }
+
+    function toast(msg) {
+      var el = document.getElementById('toastMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(function () { el.style.display = 'none'; }, 2600);
+    }
+
+    /* LOGIN, ROLES & LOGOUT */
+    function handleLogin() {
+      var name = cleanText(document.getElementById('loginUserName').value) || 'Muhammad Ullah';
+      var email = cleanText(document.getElementById('loginEmail').value) || 'admin@kdahospital.com';
+      var role = document.getElementById('loginRole').value || 'Admin';
+      currentUser = { name: name, email: email, role: role };
+      try { window.localStorage.setItem('kda_user', JSON.stringify(currentUser)); } catch (e) {}
+      applyUserRoleUI();
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appLayout').style.display = 'block';
+      renderAll();
+      toast('Logged in as ' + name + ' (' + role + ')');
+    }
+
+    function applyUserRoleUI() {
+      document.getElementById('topbarUserName').textContent = currentUser.name;
+      document.getElementById('topbarUserRole').textContent = currentUser.role;
+      document.getElementById('profName').textContent = currentUser.name;
+      document.getElementById('profEmail').textContent = currentUser.email;
+      document.getElementById('profRole').textContent = currentUser.role;
+    }
+
+    function logout() {
+      document.getElementById('agentChatBox').classList.remove('open');
+      document.getElementById('notifPopover').classList.remove('open');
+      document.getElementById('profilePopover').classList.remove('open');
+      document.getElementById('appLayout').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function togglePopover(id) {
+      var target = document.getElementById(id);
+      var wasOpen = target.classList.contains('open');
+      document.getElementById('notifPopover').classList.remove('open');
+      document.getElementById('profilePopover').classList.remove('open');
+      if (!wasOpen) target.classList.add('open');
+    }
+
+    /* DELETE CONFIRMATION WITH ROLE CHECK */
+    function requestDelete(label, fn) {
+      if (currentUser.role !== 'Admin') {
+        toast('Access Denied: Sirf Admin role delete kar sakta hai!');
+        return;
+      }
+      pendingDeleteAction = fn;
+      document.getElementById('confirmDeleteText').textContent = 'Kya aap waqai "' + label + '" ko permanently delete karna chahte hain?';
+      openModal('confirmDeleteModal');
+    }
+
+    function executeConfirmedDelete() {
+      if (typeof pendingDeleteAction === 'function') pendingDeleteAction();
+      pendingDeleteAction = null;
+      closeModal('confirmDeleteModal');
+    }
+
+    function confirmResetDemo() {
+      requestDelete('All Demo Hospital Data Reset', function () {
+        try {
+          Object.keys(defaults).forEach(function (k) { window.localStorage.removeItem('kda_' + k); });
+        } catch (e) {}
+        Object.keys(defaults).forEach(function (k) { state[k] = defaults[k].slice(); });
+        renderAll();
+        toast('Demo data reset to default!');
+      });
+    }
+
+    /* DATA BACKUP & RESTORE */
+    function exportBackup() {
+      var payload = {
+        hospital: 'Kohat KDA Hospital',
+        exportedAt: new Date().toISOString(),
+        exportedBy: currentUser,
+        data: state
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'kohat-kda-hospital-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('JSON Backup downloaded!');
+    }
+
+    function importBackup(ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          var parsed = JSON.parse(e.target.result);
+          var incoming = parsed.data || parsed;
+          Object.keys(defaults).forEach(function (k) {
+            if (Array.isArray(incoming[k])) state[k] = incoming[k];
+          });
+          save();
+          renderAll();
+          toast('Backup successfully restored!');
+        } catch (err) {
+          toast('Invalid JSON backup file!');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    /* GLOBAL SEARCH */
+    function runGlobalSearch() {
+      var q = cleanText(document.getElementById('globalSearchInput').value).toLowerCase();
+      var box = document.getElementById('globalSearchDropdown');
+      if (!q) { box.style.display = 'none'; return; }
+      var results = [];
+      state.patients.forEach(function (p) {
+        if ((p.id + ' ' + p.name + ' ' + p.phone).toLowerCase().indexOf(q) !== -1) {
+          results.push({ tab: 'patients', tag: 'Patient', title: p.id + ' — ' + p.name + ' (' + p.phone + ')' });
+        }
+      });
+      state.doctors.forEach(function (d) {
+        if ((d.name + ' ' + d.spec).toLowerCase().indexOf(q) !== -1) {
+          results.push({ tab: 'doctors', tag: 'Doctor', title: d.name + ' (' + d.spec + ')' });
+        }
+      });
+      state.appointments.forEach(function (a) {
+        if ((a.id + ' ' + a.patient + ' ' + a.doctor).toLowerCase().indexOf(q) !== -1) {
+          results.push({ tab: 'appointments', tag: 'Appointment', title: a.id + ' — ' + a.patient + ' (' + a.status + ')' });
+        }
+      });
+      state.billing.forEach(function (b) {
+        if ((b.inv + ' ' + b.patient + ' ' + b.amount).toLowerCase().indexOf(q) !== -1) {
+          results.push({ tab: 'billing', tag: 'Invoice', title: b.inv + ' — ' + b.patient + ' (' + b.amount + ')' });
+        }
+      });
+      if (!results.length) {
+        box.innerHTML = '<div class="search-res-item">No matching record found.</div>';
+      } else {
+        box.innerHTML = results.slice(0, 8).map(function (r) {
+          return '<div class="search-res-item" onclick="jumpFromSearch(\'' + r.tab + '\')"><span class="search-res-tag">' + r.tag + '</span>' + r.title + '</div>';
+        }).join('');
+      }
+      box.style.display = 'block';
+    }
+
+    function jumpFromSearch(tabId) {
+      document.getElementById('globalSearchDropdown').style.display = 'none';
+      var navEl = document.querySelector('.nav-item[data-tab="' + tabId + '"]');
+      switchTab(tabId, navEl);
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.global-search-wrap')) {
+        var dd = document.getElementById('globalSearchDropdown');
+        if (dd) dd.style.display = 'none';
+      }
+    });
+
+    /* LIVE CLOCK */
+    function updateLiveClock() {
+      var el = document.getElementById('liveClockText');
+      if (!el) return;
+      var now = new Date();
+      var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var h = now.getHours();
+      var ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      el.textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + ' • ' + padZero(h, 2) + ':' + padZero(now.getMinutes(), 2) + ':' + padZero(now.getSeconds(), 2) + ' ' + ap;
+    }
+
+    /* PRINT BILL & LAB REPORT */
+    function printBillSlip(idx) {
+      var b = state.billing[idx];
+      if (!b) return;
+      document.getElementById('printSlipTitle').textContent = 'Kohat KDA Hospital — Patient Invoice';
+      document.getElementById('printSlipContent').innerHTML =
+        '<strong>Hospital:</strong> Kohat KDA Hospital, Kohat KPK<br>' +
+        '<strong>Invoice #:</strong> ' + b.inv + '<br>' +
+        '<strong>Patient Name:</strong> ' + b.patient + '<br>' +
+        '<strong>Service / Details:</strong> ' + (b.service || 'Hospital Consultation & Care') + '<br>' +
+        '<strong>Total Amount:</strong> ' + b.amount + '<br>' +
+        '<strong>Payment Status:</strong> ' + b.status + '<br>' +
+        '<strong>Printed By:</strong> ' + currentUser.name + ' (' + currentUser.role + ')';
+      openModal('printSlipModal');
+    }
+
+    function printLabSlip(idx) {
+      var l = state.labs[idx];
+      if (!l) return;
+      document.getElementById('printSlipTitle').textContent = 'Kohat KDA Hospital — Lab Test Report';
+      document.getElementById('printSlipContent').innerHTML =
+        '<strong>Hospital:</strong> Kohat KDA Hospital Diagnostic Lab<br>' +
+        '<strong>Report ID:</strong> ' + l.id + '<br>' +
+        '<strong>Patient Name:</strong> ' + l.patient + '<br>' +
+        '<strong>Test Conducted:</strong> ' + l.test + '<br>' +
+        '<strong>Result / Findings:</strong> ' + (l.result || 'Normal Reference Range') + '<br>' +
+        '<strong>Report Status:</strong> ' + l.status + '<br>' +
+        '<strong>Verified By:</strong> ' + currentUser.name + ' (' + currentUser.role + ')';
+      openModal('printSlipModal');
+    }
+
+    /* AI AGENT + N8N WEBHOOK */
+    function loadSavedWebhookUrl() {
+      var urlEl = document.getElementById('floatWebhookUrl');
+      if (!urlEl) return;
+      try {
+        var saved = window.localStorage.getItem('kda_n8n_webhook');
+        if (saved) urlEl.value = saved;
+      } catch (e) {}
+      syncAgentModeBadge();
+    }
+
+    function saveWebhookUrl() {
+      var urlEl = document.getElementById('floatWebhookUrl');
+      if (!urlEl) return;
+      try { window.localStorage.setItem('kda_n8n_webhook', cleanText(urlEl.value)); } catch (e) {}
+      syncAgentModeBadge();
+    }
+
+    function syncAgentModeBadge() {
+      var badge = document.getElementById('agentModeBadge');
+      var urlEl = document.getElementById('floatWebhookUrl');
+      if (!badge) return;
+      badge.textContent = (urlEl && cleanText(urlEl.value).length > 0) ? 'n8n Webhook' : 'Local Mode';
+    }
+
+    function toggleFloatAgent() {
+      document.getElementById('agentChatBox').classList.toggle('open');
+      syncAgentModeBadge();
+    }
+
+    function getHospitalSnapshot() {
+      var rev = state.billing.filter(function (b) { return b.status === 'Paid'; }).reduce(function (s, x) { return s + parseAmount(x.amount); }, 0);
+      var pendingBills = state.billing.filter(function (b) { return b.status !== 'Paid'; });
+      var lowStock = state.pharmacy.filter(function (p) { return p.status !== 'In Stock'; });
+      return {
+        hospitalName: 'Kohat KDA Hospital',
+        developer: 'Muhammad Ullah',
+        currency: 'PKR',
+        counts: {
+          patients: state.patients.length,
+          doctors: state.doctors.length,
+          appointments: state.appointments.length,
+          revenuePKR: rev,
+          pendingBills: pendingBills.length,
+          admitted: state.beds.filter(function (b) { return b.status === 'Occupied'; }).length,
+          pendingTests: state.labs.filter(function (l) { return l.status !== 'Completed'; }).length,
+          lowStock: lowStock.length
+        },
+        pendingBills: pendingBills,
+        lowStock: lowStock
+      };
+    }
+
+    function buildLocalReply(msg) {
+      var q = msg.toLowerCase();
+      var snap = getHospitalSnapshot();
+      if (q.indexOf('bill') !== -1 || q.indexOf('revenue') !== -1) {
+        if (!snap.pendingBills.length) return 'Koi pending bill baqi nahi hai. Total Revenue: ' + formatPKR(snap.counts.revenuePKR);
+        return 'Pending Bills (' + snap.pendingBills.length + '): ' + snap.pendingBills.map(function (b) {
+          return b.inv + ' (' + b.patient + ' - ' + b.amount + ')';
+        }).join(', ');
+      }
+      if (q.indexOf('stock') !== -1 || q.indexOf('pharm') !== -1) {
+        if (!snap.lowStock.length) return 'Pharmacy stock mukammal hai.';
+        return 'Low Stock (' + snap.lowStock.length + '): ' + snap.lowStock.map(function (s) {
+          return s.med + ' [' + s.remaining + ']';
+        }).join(', ');
+      }
+      return 'Patients: ' + snap.counts.patients + ' | Doctors: ' + snap.counts.doctors + ' | Appointments: ' + snap.counts.appointments + ' | Revenue: ' + formatPKR(snap.counts.revenuePKR) + ' | Pending Bills: ' + snap.counts.pendingBills;
+    }
+
+    function triggerQuickPrompt(txt) {
+      document.getElementById('floatAgentInput').value = txt;
+      sendFloatAgentMsg();
+    }
+
+    function sendFloatAgentMsg() {
+      var input = document.getElementById('floatAgentInput');
+      var log = document.getElementById('floatAgentLog');
+      var urlEl = document.getElementById('floatWebhookUrl');
+      var msg = cleanText(input.value);
+      if (!msg) return;
+      input.value = '';
+      var snap = getHospitalSnapshot();
+      var reply = buildLocalReply(msg);
+      log.textContent += '\n\nYou: ' + msg;
+      saveWebhookUrl();
+      var webhook = urlEl && urlEl.value ? cleanText(urlEl.value) : '';
+
+      if (!webhook) {
+        log.textContent += '\nAgent (Local): ' + reply;
+        log.scrollTop = log.scrollHeight;
+        return;
+      }
+
+      log.textContent += '\nAgent: Sending to local n8n webhook...';
+      log.scrollTop = log.scrollHeight;
+
+      fetch(webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, summary: reply, hospital: snap })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (txt) {
+          var out = reply;
+          try {
+            var p = JSON.parse(txt);
+            out = (typeof p === 'string') ? p : (p.reply || p.message || p.output || p.text || reply);
+          } catch (e) { if (cleanText(txt)) out = cleanText(txt); }
+          log.textContent += '\nAgent (n8n): ' + out;
+          log.scrollTop = log.scrollHeight;
+        })
+        .catch(function () {
+          log.textContent += '\nAgent (Fallback): ' + reply + ' (n8n webhook unreachable)';
+          log.scrollTop = log.scrollHeight;
+        });
+    }
+
+    /* FILTERS & ROW ACTIONS */
+    function setDashApptFilter(f, btn) {
+      dashApptFilter = f;
+      document.querySelectorAll('#dashApptFilterPills .filter-pill').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderAll();
+    }
+
+    function setBillFilter(f, btn) {
+      billFilter = f;
+      document.querySelectorAll('#billFilterPills .filter-pill').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderAll();
+    }
+
+    function setDocShiftFilter(s, btn) {
+      docShiftFilter = s;
+      document.querySelectorAll('#docShiftFilterPills .filter-pill').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderAll();
+    }
+
+    function setApptStatus(idx, st) { state.appointments[idx].status = st; save(); renderAll(); toast(state.appointments[idx].id + ' marked ' + st); }
+    function deleteAppt(idx) {
+      var id = state.appointments[idx].id;
+      requestDelete('Appointment ' + id, function () { state.appointments.splice(idx, 1); save(); renderAll(); toast(id + ' deleted!'); });
+    }
+    function deletePatient(idx) {
+      var name = state.patients[idx].name;
+      requestDelete('Patient ' + name, function () { state.patients.splice(idx, 1); save(); renderAll(); toast(name + ' deleted!'); });
+    }
+    function markBillPaid(idx) { state.billing[idx].status = 'Paid'; save(); renderAll(); toast(state.billing[idx].inv + ' marked Paid!'); }
+    function deleteBill(idx) {
+      var id = state.billing[idx].inv;
+      requestDelete('Invoice ' + id, function () { state.billing.splice(idx, 1); save(); renderAll(); toast(id + ' deleted!'); });
+    }
+    function markLabCompleted(idx) {
+      state.labs[idx].status = 'Completed';
+      if (!state.labs[idx].result || state.labs[idx].result === 'Sample under processing') state.labs[idx].result = 'Verified Normal Range';
+      save(); renderAll(); toast(state.labs[idx].id + ' completed!');
+    }
+    function markPharmRestocked(idx) { state.pharmacy[idx].status = 'In Stock'; save(); renderAll(); toast(state.pharmacy[idx].med + ' restocked!'); }
+
+    function setAttendanceStatus(idx, st) {
+      state.attendance[idx].status = st;
+      if (st === 'Absent') state.attendance[idx].checkIn = '-';
+      else if (!state.attendance[idx].checkIn || state.attendance[idx].checkIn === '-') state.attendance[idx].checkIn = nowTime();
+      save(); renderAll(); toast(state.attendance[idx].name + ' marked ' + st);
+    }
+
+    function markAllPresent() {
+      var t = nowTime();
+      state.attendance.forEach(function (x) { x.status = 'Present'; if (!x.checkIn || x.checkIn === '-') x.checkIn = t; });
+      save(); renderAll(); toast('All marked Present!');
+    }
+
+    /* KPI DRILLDOWN */
+    function showKpiDetail(type, cardEl) {
+      activeKpi = type;
+      document.querySelectorAll('.kpi-card').forEach(function (c) { c.classList.remove('selected-kpi'); });
+      if (cardEl) cardEl.classList.add('selected-kpi');
+      renderKpiDetail(type);
+    }
+
+    function closeKpiDetail() {
+      activeKpi = null;
+      document.querySelectorAll('.kpi-card').forEach(function (c) { c.classList.remove('selected-kpi'); });
+      document.getElementById('kpiDetailPanel').style.display = 'none';
+    }
+
+    function renderKpiDetail(type) {
+      var panel = document.getElementById('kpiDetailPanel');
+      var title = document.getElementById('kpiDetailTitle');
+      var sub = document.getElementById('kpiDetailSub');
+      var actions = document.getElementById('kpiDetailActions');
+      var head = document.getElementById('kpiDetailHead');
+      var body = document.getElementById('kpiDetailBody');
+      var closeBtn = '<button type="button" class="btn-slate" onclick="closeKpiDetail()">Close &#10005;</button>';
+
+      if (type === 'patients') {
+        title.textContent = 'Registered Patients (' + state.patients.length + ')';
+        sub.textContent = 'Hospital mein registered patients';
+        actions.innerHTML = '<button type="button" class="btn-blue" onclick="openModal(\'patientModal\')">+ Register Patient</button>' + closeBtn;
+        head.innerHTML = '<tr><th>ID</th><th>Name</th><th>Age/Gender</th><th>Phone</th><th>Blood</th></tr>';
+        body.innerHTML = state.patients.map(function (p) { return '<tr><td><b>' + p.id + '</b></td><td>' + p.name + '</td><td>' + p.ageGender + '</td><td>' + p.phone + '</td><td>' + p.blood + '</td></tr>'; }).join('');
+      } else if (type === 'doctors') {
+        title.textContent = 'Doctors Directory (' + state.doctors.length + ')';
+        sub.textContent = 'Specialists aur shifts';
+        actions.innerHTML = '<button type="button" class="btn-green" onclick="openModal(\'docModal\')">+ Add Doctor</button>' + closeBtn;
+        head.innerHTML = '<tr><th>Name</th><th>Specialty</th><th>Qualification</th><th>Shift</th><th>Fee</th></tr>';
+        body.innerHTML = state.doctors.map(function (d) { return '<tr><td><b>' + d.name + '</b></td><td>' + d.spec + '</td><td>' + d.qual + '</td><td>' + d.shift + '</td><td>' + d.fee + '</td></tr>'; }).join('');
+      } else if (type === 'appointments') {
+        title.textContent = 'Today\'s Appointments (' + state.appointments.length + ')';
+        sub.textContent = 'Scheduled OPD & emergency appointments';
+        actions.innerHTML = '<button type="button" class="btn-action-red" onclick="openModal(\'apptModal\')">+ New Appointment</button>' + closeBtn;
+        head.innerHTML = '<tr><th>APT #</th><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr>';
+        body.innerHTML = state.appointments.map(function (a) { return '<tr><td><b>' + a.id + '</b></td><td>' + a.patient + '</td><td>' + a.doctor + '</td><td>' + a.time + '</td><td>' + a.status + '</td></tr>'; }).join('');
+      } else if (type === 'revenue' || type === 'pendingBills') {
+        var list = (type === 'pendingBills') ? state.billing.filter(function (b) { return b.status !== 'Paid'; }) : state.billing;
+        title.textContent = (type === 'pendingBills') ? 'Pending Bills (' + list.length + ')' : 'Billing & Revenue (PKR)';
+        sub.textContent = 'Patient invoices aur PKR collection';
+        actions.innerHTML = '<button type="button" class="btn-amber" onclick="openModal(\'billModal\')">+ Create Bill</button>' + closeBtn;
+        head.innerHTML = '<tr><th>Invoice #</th><th>Patient</th><th>Amount (PKR)</th><th>Status</th></tr>';
+        body.innerHTML = list.map(function (b) { return '<tr><td><b>' + b.inv + '</b></td><td>' + b.patient + '</td><td>' + b.amount + '</td><td>' + b.status + '</td></tr>'; }).join('') || '<tr><td colspan="4">No records found.</td></tr>';
+      } else if (type === 'admitted') {
+        var occ = state.beds.filter(function (b) { return b.status === 'Occupied'; });
+        title.textContent = 'Admitted Patients (' + occ.length + ')';
+        sub.textContent = 'Occupied beds & wards';
+        actions.innerHTML = closeBtn;
+        head.innerHTML = '<tr><th>Bed #</th><th>Ward</th><th>Patient</th><th>Status</th></tr>';
+        body.innerHTML = occ.map(function (b) { return '<tr><td><b>' + b.bed + '</b></td><td>' + b.ward + '</td><td>' + b.patient + '</td><td>' + b.status + '</td></tr>'; }).join('');
+      } else if (type === 'pendingTests') {
+        var pLab = state.labs.filter(function (l) { return l.status !== 'Completed'; });
+        title.textContent = 'Pending Lab Tests (' + pLab.length + ')';
+        sub.textContent = 'Reports awaiting completion';
+        actions.innerHTML = closeBtn;
+        head.innerHTML = '<tr><th>Test ID</th><th>Patient</th><th>Test</th><th>Status</th></tr>';
+        body.innerHTML = pLab.map(function (l) { return '<tr><td><b>' + l.id + '</b></td><td>' + l.patient + '</td><td>' + l.test + '</td><td>' + l.status + '</td></tr>'; }).join('') || '<tr><td colspan="4">All tests completed.</td></tr>';
+      } else if (type === 'lowStock') {
+        var low = state.pharmacy.filter(function (p) { return p.status !== 'In Stock'; });
+        title.textContent = 'Low Stock Alerts (' + low.length + ')';
+        sub.textContent = 'Pharmacy items requiring restock';
+        actions.innerHTML = closeBtn;
+        head.innerHTML = '<tr><th>Code</th><th>Medicine</th><th>Category</th><th>Remaining</th><th>Status</th></tr>';
+        body.innerHTML = low.map(function (p) { return '<tr><td><b>' + p.code + '</b></td><td>' + p.med + '</td><td>' + p.cat + '</td><td>' + p.remaining + '</td><td>' + p.status + '</td></tr>'; }).join('') || '<tr><td colspan="5">Stock is sufficient.</td></tr>';
+      }
+      panel.style.display = 'block';
+    }
+
+    /* CHARTS & NOTIFICATIONS RENDER */
+    function renderChartsAndNotifications(paidRev, pendingRev) {
+      var totalRev = Math.max(paidRev + pendingRev, 1);
+      var paidPct = Math.round((paidRev / totalRev) * 100);
+      var pendPct = Math.round((pendingRev / totalRev) * 100);
+
+      document.getElementById('revenueChartBox').innerHTML =
+        '<div class="bar-row"><div class="bar-label"><span>Collected Revenue</span><span>' + formatPKR(paidRev) + ' (' + paidPct + '%)</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + paidPct + '%;background:#16a34a;"></div></div></div>' +
+        '<div class="bar-row"><div class="bar-label"><span>Pending Bills</span><span>' + formatPKR(pendingRev) + ' (' + pendPct + '%)</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pendPct + '%;background:#f97316;"></div></div></div>';
+
+      var totalAppt = Math.max(state.appointments.length, 1);
+      var confCount = state.appointments.filter(function (a) { return a.status === 'Confirmed'; }).length;
+      var pendCount = state.appointments.filter(function (a) { return a.status === 'Pending'; }).length;
+      var compCount = state.appointments.filter(function (a) { return a.status === 'Completed'; }).length;
+
+      document.getElementById('opsChartBox').innerHTML =
+        '<div class="bar-row"><div class="bar-label"><span>Confirmed Appointments</span><span>' + confCount + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((confCount / totalAppt) * 100) + '%;background:#2563eb;"></div></div></div>' +
+        '<div class="bar-row"><div class="bar-label"><span>Pending Appointments</span><span>' + pendCount + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((pendCount / totalAppt) * 100) + '%;background:#d97706;"></div></div></div>' +
+        '<div class="bar-row"><div class="bar-label"><span>Completed Appointments</span><span>' + compCount + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((compCount / totalAppt) * 100) + '%;background:#16a34a;"></div></div></div>';
+
+      // Notifications
+      var alerts = [];
+      state.billing.filter(function (b) { return b.status !== 'Paid'; }).forEach(function (b) {
+        alerts.push('Pending Bill: ' + b.inv + ' (' + b.patient + ' - ' + b.amount + ')');
+      });
+      state.labs.filter(function (l) { return l.status !== 'Completed'; }).forEach(function (l) {
+        alerts.push('Pending Lab: ' + l.id + ' (' + l.test + ')');
+      });
+      state.pharmacy.filter(function (p) { return p.status !== 'In Stock'; }).forEach(function (p) {
+        alerts.push('Low Stock: ' + p.med + ' (' + p.remaining + ')');
+      });
+      document.getElementById('notifCountBadge').textContent = alerts.length;
+      document.getElementById('notifList').innerHTML = alerts.length
+        ? alerts.map(function (a) { return '<div class="notif-item">' + a + '</div>'; }).join('')
+        : '<div class="notif-item">Koi naya alert nahi hai.</div>';
+    }
+
+    /* MASTER RENDER */
+    function renderAll() {
+      var patQuery = cleanText((document.getElementById('patientSearch') || {}).value).toLowerCase();
+      var fPatients = state.patients.map(function (p, i) { return { item: p, idx: i }; }).filter(function (e) {
+        return !patQuery || (e.item.id + ' ' + e.item.name + ' ' + e.item.phone + ' ' + e.item.blood).toLowerCase().indexOf(patQuery) !== -1;
+      });
+
+      var fDocs = state.doctors.filter(function (d) {
+        return docShiftFilter === 'All' || d.shift === docShiftFilter;
+      });
+
+      var billQuery = cleanText((document.getElementById('billSearch') || {}).value).toLowerCase();
+      var fBills = state.billing.map(function (x, i) { return { item: x, idx: i }; }).filter(function (e) {
+        if (billFilter !== 'All' && e.item.status !== billFilter) return false;
+        return !billQuery || (e.item.inv + ' ' + e.item.patient + ' ' + e.item.status).toLowerCase().indexOf(billQuery) !== -1;
+      });
+
+      var typeBadge = function (t) { return t === 'Urgent' ? 'b-urgent' : (t === 'Follow-up' ? 'b-followup' : 'b-routine'); };
+
+      var dashAppts = state.appointments.map(function (a, i) { return { item: a, idx: i }; }).filter(function (e) {
+        return dashApptFilter === 'All' || e.item.status === dashApptFilter;
+      });
+
+      var renderApptRow = function (a, i) {
+        return '<tr><td><b>' + a.id + '</b></td><td>' + a.patient + '</td><td>' + a.doctor + '</td><td>' + a.time + '</td>' +
+          '<td><span class="badge ' + typeBadge(a.type) + '">' + a.type + '</span></td><td>' + a.status + '</td>' +
+          '<td><div class="att-actions">' +
+          (a.status !== 'Confirmed' ? '<button type="button" class="act-btn act-confirm" onclick="setApptStatus(' + i + ',\'Confirmed\')">Confirm</button>' : '') +
+          (a.status !== 'Completed' ? '<button type="button" class="act-btn act-complete" onclick="setApptStatus(' + i + ',\'Completed\')">Complete</button>' : '') +
+          '<button type="button" class="act-btn act-del" onclick="deleteAppt(' + i + ')">Delete</button>' +
+          '</div></td></tr>';
+      };
+
+      document.getElementById('dashApptTable').innerHTML = dashAppts.map(function (e) { return renderApptRow(e.item, e.idx); }).join('') || '<tr><td colspan="7">No appointments for this filter.</td></tr>';
+      document.getElementById('fullApptTable').innerHTML = state.appointments.map(renderApptRow).join('');
+
+      document.getElementById('patientTable').innerHTML = fPatients.map(function (e) {
+        var p = e.item, i = e.idx;
+        return '<tr><td><b>' + p.id + '</b></td><td>' + p.name + '</td><td>' + p.ageGender + '</td><td>' + p.phone + '</td><td>' + p.blood + '</td>' +
+          '<td><button type="button" class="act-btn act-del" onclick="deletePatient(' + i + ')">Delete</button></td></tr>';
+      }).join('') || '<tr><td colspan="6">No matching patient found.</td></tr>';
+
+      document.getElementById('docTable').innerHTML = fDocs.map(function (d) {
+        return '<tr><td><b>' + d.name + '</b></td><td>' + d.spec + '</td><td>' + d.qual + '</td><td><span class="badge ' + (d.shift === 'Evening' ? 'b-followup' : 'b-routine') + '">' + d.shift + '</span></td><td>' + d.fee + '</td></tr>';
+      }).join('');
+
+      document.getElementById('staffTable').innerHTML = state.staff.map(function (s) {
+        return '<tr><td><b>' + s.name + '</b></td><td>' + s.role + '</td><td><span class="badge b-routine">' + s.shift + '</span></td><td>' + s.status + '</td></tr>';
+      }).join('');
+
+      document.getElementById('attendanceTable').innerHTML = state.attendance.map(function (a, i) {
+        var b = a.status === 'Absent' ? 'b-urgent' : (a.status === 'Late' ? 'b-followup' : 'b-routine');
+        return '<tr><td><b>' + a.name + '</b></td><td>' + a.role + '</td><td>' + a.shift + '</td><td>' + a.checkIn + '</td>' +
+          '<td><span class="badge ' + b + '">' + a.status + '</span></td>' +
+          '<td><div class="att-actions">' +
+          '<button type="button" class="att-btn att-present" onclick="setAttendanceStatus(' + i + ',\'Present\')">Present</button>' +
+          '<button type="button" class="att-btn att-late" onclick="setAttendanceStatus(' + i + ',\'Late\')">Late</button>' +
+          '<button type="button" class="att-btn att-absent" onclick="setAttendanceStatus(' + i + ',\'Absent\')">Absent</button>' +
+          '</div></td></tr>';
+      }).join('');
+
+      document.getElementById('labTable').innerHTML = state.labs.map(function (l, i) {
+        return '<tr><td><b>' + l.id + '</b></td><td>' + l.patient + '</td><td>' + l.test + '</td><td>' + (l.result || '-') + '</td>' +
+          '<td><span class="badge ' + (l.status === 'Completed' ? 'b-routine' : 'b-urgent') + '">' + l.status + '</span></td>' +
+          '<td><div class="att-actions">' +
+          (l.status !== 'Completed' ? '<button type="button" class="act-btn act-complete" onclick="markLabCompleted(' + i + ')">Complete</button>' : '') +
+          '<button type="button" class="act-btn act-slip" onclick="printLabSlip(' + i + ')">Print Report</button>' +
+          '</div></td></tr>';
+      }).join('');
+
+      document.getElementById('pharmTable').innerHTML = state.pharmacy.map(function (p, i) {
+        return '<tr><td><b>' + p.code + '</b></td><td>' + p.med + '</td><td>' + p.cat + '</td><td>' + p.remaining + '</td>' +
+          '<td><span class="badge ' + (p.status === 'In Stock' ? 'b-routine' : 'b-urgent') + '">' + p.status + '</span></td>' +
+          '<td>' + (p.status !== 'In Stock' ? '<button type="button" class="act-btn act-confirm" onclick="markPharmRestocked(' + i + ')">Restock</button>' : '<span style="color:#64748b;font-size:12px;">Available</span>') + '</td></tr>';
+      }).join('');
+
+      document.getElementById('bedsTable').innerHTML = state.beds.map(function (b) {
+        return '<tr><td><b>' + b.bed + '</b></td><td>' + b.ward + '</td><td>' + b.patient + '</td><td><span class="badge ' + (b.status === 'Available' ? 'b-routine' : 'b-urgent') + '">' + b.status + '</span></td></tr>';
+      }).join('');
+
+      document.getElementById('billTable').innerHTML = fBills.map(function (e) {
+        var b = e.item, i = e.idx;
+        return '<tr><td><b>' + b.inv + '</b></td><td>' + b.patient + '</td><td>' + (b.service || 'OPD Care') + '</td><td>' + b.amount + '</td>' +
+          '<td><span class="badge ' + (b.status === 'Paid' ? 'b-routine' : 'b-urgent') + '">' + b.status + '</span></td>' +
+          '<td><div class="att-actions">' +
+          (b.status !== 'Paid' ? '<button type="button" class="act-btn act-paid" onclick="markBillPaid(' + i + ')">Mark Paid</button>' : '') +
+          '<button type="button" class="act-btn act-slip" onclick="printBillSlip(' + i + ')">Print Bill</button>' +
+          '<button type="button" class="act-btn act-del" onclick="deleteBill(' + i + ')">Delete</button>' +
+          '</div></td></tr>';
+      }).join('');
+
+      document.getElementById('salaryTable').innerHTML = state.salary.map(function (s) {
+        return '<tr><td><b>' + s.emp + '</b></td><td>' + s.desig + '</td><td>' + s.salary + '</td><td><span class="badge ' + (s.status === 'Paid' ? 'b-routine' : 'b-urgent') + '">' + s.status + '</span></td></tr>';
+      }).join('');
+
+      var paidRev = state.billing.filter(function (b) { return b.status === 'Paid'; }).reduce(function (s, x) { return s + parseAmount(x.amount); }, 0);
+      var pendingRev = state.billing.filter(function (b) { return b.status !== 'Paid'; }).reduce(function (s, x) { return s + parseAmount(x.amount); }, 0);
+
+      document.getElementById('attCountPresent').textContent = 'Present: ' + state.attendance.filter(function (x) { return x.status === 'Present'; }).length;
+      document.getElementById('attCountLate').textContent = 'Late: ' + state.attendance.filter(function (x) { return x.status === 'Late'; }).length;
+      document.getElementById('attCountAbsent').textContent = 'Absent: ' + state.attendance.filter(function (x) { return x.status === 'Absent'; }).length;
+
+      document.getElementById('kpiPatients').textContent = state.patients.length;
+      document.getElementById('kpiDoctors').textContent = state.doctors.length;
+      document.getElementById('kpiAppts').textContent = state.appointments.length;
+      document.getElementById('kpiRevenue').textContent = formatPKR(paidRev);
+      document.getElementById('kpiPendingBills').textContent = state.billing.filter(function (b) { return b.status !== 'Paid'; }).length;
+      document.getElementById('kpiAdmitted').textContent = state.beds.filter(function (b) { return b.status === 'Occupied'; }).length;
+      document.getElementById('kpiLabPending').textContent = state.labs.filter(function (l) { return l.status !== 'Completed'; }).length;
+      document.getElementById('kpiLowStock').textContent = state.pharmacy.filter(function (p) { return p.status !== 'In Stock'; }).length;
+
+      renderChartsAndNotifications(paidRev, pendingRev);
+
+      var sel = document.getElementById('apDoc');
+      if (sel) sel.innerHTML = state.doctors.map(function (d) { return '<option>' + d.name + '</option>'; }).join('');
+      if (activeKpi) renderKpiDetail(activeKpi);
+    }
+
+    function switchTab(id, el) {
+      document.querySelectorAll('.section').forEach(function (s) { s.classList.remove('active'); });
+      document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      if (el) el.classList.add('active');
+      document.getElementById('pageTitle').textContent = el ? el.textContent : id;
+      renderAll();
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    /* ADD RECORD HANDLERS */
+    function addPatient() {
+      var name = cleanText(document.getElementById('pName').value) || 'New Patient';
+      var ageGender = cleanText(document.getElementById('pAge').value) || '30 / Male';
+      var phone = cleanText(document.getElementById('pPhone').value) || '0300-0000000';
+      var blood = cleanText(document.getElementById('pBlood').value) || 'O+';
+      state.patients.unshift({ id: 'PAT-' + padZero(state.patients.length + 1, 3), name: name, ageGender: ageGender, phone: phone, blood: blood });
+      save(); ['pName','pAge','pPhone','pBlood'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('patientModal'); renderAll(); toast('Patient registered!');
+    }
+
+    function addAppt() {
+      var patient = cleanText(document.getElementById('apPat').value) || 'Patient';
+      var doctor = document.getElementById('apDoc').value || 'Dr. Usman Farooq';
+      var time = cleanText(document.getElementById('apTime').value) || '2026-12-13 10:00';
+      var type = document.getElementById('apType').value || 'Routine';
+      state.appointments.unshift({ id: 'APT-' + padZero(11 + state.appointments.length, 6), patient: patient, doctor: doctor, time: time, type: type, status: 'Pending' });
+      save(); document.getElementById('apPat').value = ''; document.getElementById('apTime').value = '';
+      closeModal('apptModal'); renderAll(); toast('Appointment booked!');
+    }
+
+    function addDoctor() {
+      var name = cleanText(document.getElementById('dName').value) || 'Dr. New Specialist';
+      var spec = cleanText(document.getElementById('dSpec').value) || 'General Medicine';
+      var qual = cleanText(document.getElementById('dQual').value) || 'MBBS, FCPS';
+      var shift = document.getElementById('dShift').value || 'Morning';
+      var fee = cleanText(document.getElementById('dFee').value) || 'PKR 1,500';
+      if (/^\d+$/.test(fee)) fee = formatPKR(fee);
+      state.doctors.unshift({ name: name, spec: spec, qual: qual, shift: shift, fee: fee });
+      save(); ['dName','dSpec','dQual','dFee'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('docModal'); renderAll(); toast('Doctor added!');
+    }
+
+    function addStaff() {
+      var name = cleanText(document.getElementById('sName').value) || 'Staff Member';
+      var role = cleanText(document.getElementById('sRole').value) || 'Nurse';
+      var shift = document.getElementById('sShift').value || 'Morning';
+      state.staff.unshift({ name: name, role: role, shift: shift, status: 'Active' });
+      save(); document.getElementById('sName').value = ''; document.getElementById('sRole').value = '';
+      closeModal('staffModal'); renderAll(); toast('Staff added!');
+    }
+
+    function addAttendanceRecord() {
+      var name = cleanText(document.getElementById('aName').value) || 'Staff';
+      var role = document.getElementById('aRole').value || 'Doctor';
+      var shift = document.getElementById('aShift').value || 'Morning';
+      var status = document.getElementById('aStatus').value || 'Present';
+      var checkIn = cleanText(document.getElementById('aTime').value) || (status === 'Absent' ? '-' : nowTime());
+      state.attendance.unshift({ name: name, role: role, shift: shift, checkIn: checkIn, status: status });
+      save(); document.getElementById('aName').value = ''; document.getElementById('aTime').value = '';
+      closeModal('attendanceModal'); renderAll(); toast('Attendance saved!');
+    }
+
+    function addLabTest() {
+      var patient = cleanText(document.getElementById('lPat').value) || 'Patient';
+      var test = cleanText(document.getElementById('lTest').value) || 'CBC Test';
+      var result = cleanText(document.getElementById('lResult').value) || 'Sample under processing';
+      var status = document.getElementById('lStatus').value || 'Pending';
+      state.labs.unshift({ id: 'LAB-' + (101 + state.labs.length), patient: patient, test: test, result: result, status: status });
+      save(); ['lPat','lTest','lResult'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('labModal'); renderAll(); toast('Lab test saved!');
+    }
+
+    function addPharmacyItem() {
+      var med = cleanText(document.getElementById('pMed').value) || 'Medicine';
+      var cat = cleanText(document.getElementById('pCat').value) || 'General';
+      var remaining = cleanText(document.getElementById('pRem').value) || '15 Boxes';
+      var status = document.getElementById('pStatus').value || 'In Stock';
+      state.pharmacy.unshift({ code: 'MED-' + padZero(state.pharmacy.length + 1, 2), med: med, cat: cat, remaining: remaining, status: status });
+      save(); ['pMed','pCat','pRem'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('pharmModal'); renderAll(); toast('Pharmacy item saved!');
+    }
+
+    function addBedRecord() {
+      var bed = cleanText(document.getElementById('bNum').value) || 'GEN-05';
+      var ward = cleanText(document.getElementById('bWard').value) || 'General Ward';
+      var patient = cleanText(document.getElementById('bPat').value) || '-';
+      var status = document.getElementById('bStatus').value || 'Available';
+      state.beds.unshift({ bed: bed, ward: ward, patient: patient, status: status });
+      save(); ['bNum','bWard','bPat'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('bedModal'); renderAll(); toast('Bed allocated!');
+    }
+
+    function addBillRecord() {
+      var patient = cleanText(document.getElementById('biPat').value) || 'Patient';
+      var service = cleanText(document.getElementById('biService').value) || 'OPD Consultation';
+      var amount = cleanText(document.getElementById('biAmt').value) || 'PKR 10,000';
+      if (/^\d+$/.test(amount)) amount = formatPKR(amount);
+      var status = document.getElementById('biStatus').value || 'Pending';
+      state.billing.unshift({ inv: 'INV-' + (501 + state.billing.length), patient: patient, service: service, amount: amount, status: status });
+      save(); ['biPat','biService','biAmt'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('billModal'); renderAll(); toast('Invoice created in PKR!');
+    }
+
+    function addSalaryRecord() {
+      var emp = cleanText(document.getElementById('saEmp').value) || 'Doctor';
+      var desig = cleanText(document.getElementById('saDesig').value) || 'Specialist';
+      var salary = cleanText(document.getElementById('saAmt').value) || 'PKR 100,000';
+      if (/^\d+$/.test(salary)) salary = formatPKR(salary);
+      var status = document.getElementById('saStatus').value || 'Paid';
+      state.salary.unshift({ emp: emp, desig: desig, salary: salary, status: status });
+      save(); ['saEmp','saDesig','saAmt'].forEach(function (i) { document.getElementById(i).value = ''; });
+      closeModal('salaryModal'); renderAll(); toast('Salary saved in PKR!');
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    loadSavedWebhookUrl();
+    renderAll();
+  </script>
+</body>
+</html>
